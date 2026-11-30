@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saúde+ | Administração</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/administrador.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="topo-administrador">
+            <h1>Saúde+ | Administração</h1>
+            <p>Painel de gerenciamento do sistema.</p>
+        </header>
+
+        <section id="painelAdministrador">
+
+            <h2>Bem-vindo à área administrativa</h2>
+
+            <div class="resumo-administrador">
+                <div class="card-acao">
+                    <h3>Pacientes cadastrados</h3>
+                    <p id="totalPacientes">0</p>
+                </div>
+
+                <div class="card-acao">
+                    <h3>Agendamentos realizados</h3>
+                    <p id="totalAgendamentos">0</p>
+                </div>
+
+                <div class="card-acao">
+                    <h3>Avaliações recebidas</h3>
+                    <p id="totalAvaliacoes">0</p>
+                </div>
+            </div>
+
+            <section>
+                <h2>Agendamentos</h2>
+                <div id="tabelaAgendamentos"></div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="../js/services/storage.js"></script>
+    <script src="../js/administrador.js"></script>
+
+</body>
+</html>

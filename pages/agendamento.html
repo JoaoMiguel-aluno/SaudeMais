@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saúde+ | Área do paciente</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/agendamento.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- PAINEL PRINCIPAL DO PACIENTE -->
+        <section id="painelDoPaciente" class="tela tela-painel">
+
+            <!-- MENU LATERAL -->
+            <aside class="menu-lateral">
+
+                <div class="logo logo-menu">
+                    <span>+</span>
+                    <h2>Saúde+</h2>
+                </div>
+
+                <nav class="navegacao">
+
+                    <p class="menu-titulo">MENU PRINCIPAL</p>
+
+                    <button type="button" class="item-menu ativo" id="menuInicio">
+                        <span>⌂</span>
+                        Início
+                    </button>
+
+                    <button type="button" class="item-menu" id="menuAgendamentos">
+                        <span>▣</span>
+                        Meus agendamentos
+                    </button>
+
+                    <button type="button" class="item-menu" id="agendarConsulta">
+                        <span>＋</span>
+                        Agendar consulta
+                    </button>
+
+                    <p class="menu-titulo">OUTROS</p>
+
+                    <button type="button" class="item-menu" id="menuPerfil">
+                        <span>♙</span>
+                        Meus dados
+                    </button>
+
+                    <button type="button" class="item-menu" id="menuSuporte">
+                        <span>?</span>
+                        Suporte
+                    </button>
+
+                    <button type="button" class="item-menu" id="menuAvaliacao">
+                        <span>☆</span>
+                        Avaliar aplicativo
+                    </button>
+
+                </nav>
+
+                <button class="botao-sair" id="sair" type="button">
+                    Sair da conta
+                </button>
+
+            </aside>
+
+
+            <!-- CONTEÚDO DO PAINEL -->
+            <div class="conteudo-painel">
+
+                <header class="topo-painel">
+
+                    <div>
+                        <p class="texto-secundario">Área do paciente</p>
+                        <h1 id="boasVindas">Seja bem-vindo!</h1>
+                    </div>
+
+                    <div class="usuario-topo">
+                        <span class="icone-usuario">♙</span>
+                        <span>Minha conta</span>
+                    </div>
+
+                </header>
+
+
+                <!-- INÍCIO -->
+                <section id="secaoInicio" class="secao-painel">
+
+                    <div class="banner-boas-vindas">
+                        <div>
+                            <h2>Bem-vindo ao Saúde+</h2>
+                            <p>
+                                Organize seus atendimentos e acompanhe suas
+                                consultas em um só lugar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="area-acoes">
+
+                        <div class="card-acao">
+
+                            <span class="icone-card">＋</span>
+
+                            <h3>Agendar consulta</h3>
+
+                            <p>
+                                Escolha a especialidade, unidade, data e horário.
+                            </p>
+
+                            <button class="primary" id="botaoNovoAgendamento" type="button">
+                                Fazer agendamento
+                            </button>
+
+                        </div>
+
+                        <div class="card-acao">
+
+                            <span class="icone-card">▣</span>
+
+                            <h3>Meus agendamentos</h3>
+
+                            <p>
+                                Consulte os dados e o status das suas consultas.
+                            </p>
+
+                            <button class="secondary" id="botaoVerAgendamentos" type="button">
+                                Ver consultas
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESUMO DA CONSULTA MAIS RECENTE -->
+                    <div id="detalhesConsulta" class="dadosPaciente oculto">
+
+                        <h3>Último agendamento</h3>
+
+                        <div class="detalhes-grid">
+
+                            <div class="itemDado">
+                                <span>Especialidade</span>
+                                <p id="consultaEspecialidade"></p>
+                            </div>
+
+                            <div class="itemDado">
+                                <span>Unidade de saúde</span>
+                                <p id="consultaUnidade"></p>
+                            </div>
+
+                            <div class="itemDado">
+                                <span>Data</span>
+                                <p id="consultaData"></p>
+                            </div>
+
+                            <div class="itemDado">
+                                <span>Horário</span>
+                                <p id="consultaHorario"></p>
+                            </div>
+
+                            <div class="itemDado">
+                                <span>Senha de identificação</span>
+                                <p id="consultaSenha">Aguardando agendamento</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MEUS AGENDAMENTOS -->
+                <section id="secaoAgendamentos" class="secao-painel oculto">
+
+                    <div class="titulo-secao">
+                        <h2>Meus agendamentos</h2>
+                        <p>Acompanhe suas consultas marcadas.</p>
+                    </div>
+
+                    <div id="listaAgendamentos" class="lista-agendamentos">
+
+                        <div class="estado-vazio">
+                            <span>▣</span>
+                            <h3>Nenhuma consulta agendada</h3>
+                            <p>
+                                Quando você realizar um agendamento,
+                                ele aparecerá aqui.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button class="primary" id="novoAgendamentoLista" type="button">
+                        Agendar nova consulta
+                    </button>
+
+                </section>
+
+
+                <!-- MEUS DADOS -->
+                <section id="secaoPerfil" class="secao-painel oculto">
+
+                    <div class="titulo-secao">
+                        <h2>Meus dados</h2>
+                        <p>Confira as informações cadastradas na sua conta.</p>
+                    </div>
+
+                    <div class="dadosPaciente">
+
+                        <div class="itemDado">
+                            <span>Nome completo</span>
+                            <p id="perfilNome"></p>
+                        </div>
+
+                        <div class="itemDado">
+                            <span>CPF</span>
+                            <p id="perfilCPF"></p>
+                        </div>
+
+                        <div class="itemDado">
+                            <span>Data de nascimento</span>
+                            <p id="perfilNascimento"></p>
+                        </div>
+
+                        <div class="itemDado">
+                            <span>Telefone</span>
+                            <p id="perfilTelefone"></p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SUPORTE -->
+                <section id="secaoSuporte" class="secao-painel oculto">
+
+                    <div class="titulo-secao">
+                        <h2>Central de suporte</h2>
+                        <p>Encontre orientações para utilizar o Saúde+.</p>
+                    </div>
+
+                    <div class="card-informativo">
+
+                        <h3>Como agendar uma consulta?</h3>
+
+                        <p>
+                            Acesse a opção "Agendar consulta", escolha a
+                            especialidade, a unidade de saúde, a data e um
+                            horário disponível. Depois, confirme seu agendamento.
+                        </p>
+
+                    </div>
+
+                    <div class="card-informativo">
+
+                        <h3>Onde encontro minhas consultas?</h3>
+
+                        <p>
+                            Acesse "Meus agendamentos" no menu lateral para
+                            consultar as informações das suas consultas.
+                        </p>
+
+                    </div>
+
+                    <div class="card-informativo">
+
+                        <h3>O que é a senha de identificação?</h3>
+
+                        <p>
+                            É um código gerado após a confirmação do agendamento
+                            para identificar sua consulta dentro do sistema.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AVALIAÇÃO -->
+                <section id="secaoAvaliacao" class="secao-painel oculto">
+
+                    <div class="titulo-secao">
+                        <h2>Avalie o Saúde+</h2>
+                        <p>Sua opinião ajuda a melhorar o sistema.</p>
+                    </div>
+
+                    <div class="card-avaliacao">
+
+                        <h3>Como você avalia sua experiência?</h3>
+
+                        <label for="notaAvaliacao">
+                            Nota de 1 a 5 estrelas
+                        </label>
+
+                        <select id="notaAvaliacao">
+                            <option value="">Selecione uma nota</option>
+                            <option value="1">1 estrela</option>
+                            <option value="2">2 estrelas</option>
+                            <option value="3">3 estrelas</option>
+                            <option value="4">4 estrelas</option>
+                            <option value="5">5 estrelas</option>
+                        </select>
+
+                        <label for="comentarioAvaliacao">
+                            Comentário (opcional)
+                        </label>
+
+                        <textarea
+                            id="comentarioAvaliacao"
+                            placeholder="Conte como foi sua experiência..."
+                            rows="5"
+                        ></textarea>
+
+                        <button class="primary" id="enviarAvaliacao" type="button">
+                            Enviar avaliação
+                        </button>
+
+                        <p id="mensagemAvaliacao" aria-live="polite"></p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- TELA DE AGENDAMENTO -->
+        <section id="telaAgendamento" class="tela tela-agendamento oculto">
+
+            <div class="cabecalho-tela">
+
+                <div class="logo">
+                    <span>+</span>
+                    <h1>Saúde+</h1>
+                </div>
+
+                <h2>Agendar consulta</h2>
+
+                <p>
+                    Selecione as informações para encontrar um horário disponível.
+                </p>
+
+            </div>
+
+            <div class="formulario formulario-agendamento">
+
+                <div class="campo">
+
+                    <label for="especialidade">Especialidade médica</label>
+
+                    <select id="especialidade">
+                        <option value="">Selecione a especialidade</option>
+                        <option value="clinicoGeral">Clínico Geral</option>
+                        <option value="cardiologia">Cardiologia</option>
+                        <option value="dermatologia">Dermatologia</option>
+                        <option value="ginecologia">Ginecologia</option>
+                        <option value="pediatria">Pediatria</option>
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="unidadeSaude">Unidade de saúde</label>
+
+                    <select id="unidadeSaude">
+
+                        <option value="">Selecione uma unidade</option>
+
+                        <option value="UBS José Bispo de Souza">
+                            UBS José Bispo de Souza — Lagarto/SE
+                        </option>
+
+                        <option value="USF Cel. João Sá">
+                            USF Cel. João Sá — Coronel João Sá/BA
+                        </option>
+
+                        <option value="USF Sede II — Centro (Paripiranga/BA).">
+                            USF Sede II — Centro (Paripiranga/BA)
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="dataAgendamento">Data da consulta</label>
+
+                    <input
+                        type="date"
+                        id="dataAgendamento"
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="horariosDisponiveis">Horário disponível</label>
+
+                    <select id="horariosDisponiveis">
+                        <option value="">Selecione uma data primeiro</option>
+                    </select>
+
+                    <small>
+                        Os horários serão apresentados conforme a disponibilidade
+                        da agenda.
+                    </small>
+
+                </div>
+
+                <div class="aviso-agendamento">
+
+                    <strong>Atenção:</strong>
+
+                    confira todos os dados antes de confirmar sua consulta.
+
+                </div>
+
+                <button class="primary" id="confirmarAgendamento" type="button">
+                    Confirmar agendamento
+                </button>
+
+                <button class="secondary" id="voltarPainel" type="button">
+                    Voltar ao painel
+                </button>
+
+                <p id="mensagemAgendamento" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+        <p id="mensagem" aria-live="polite"></p>
+
+    </main>
+
+    <script src="../js/services/storage.js"></script>
+    <script src="../js/utils/validacoes.js"></script>
+    <script src="../js/agendamento.js"></script>
+</body>
+</html>

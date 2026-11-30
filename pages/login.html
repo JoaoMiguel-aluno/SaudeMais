@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saúde+ | Login</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- TELA DE LOGIN -->
+        <section id="telaLogin" class="tela tela-login">
+
+            <div class="login-conteudo">
+
+                <div class="logo">
+                    <span>+</span>
+                    <h1>Saúde+</h1>
+                </div>
+
+                <p class="subtitulo">Cuidando de você, mais rápido.</p>
+                <p>Agende suas consultas de forma simples e prática.</p>
+
+                <div class="formulario">
+
+                    <label for="cpfLogin">CPF</label>
+                    <input
+                        type="text"
+                        id="cpfLogin"
+                        placeholder="Digite seu CPF"
+                        maxlength="14"
+                    >
+
+                    <label for="senhaLogin">Senha</label>
+                    <input
+                        type="password"
+                        id="senhaLogin"
+                        placeholder="Digite sua senha"
+                    >
+
+                    <button class="primary" id="entrar" type="button">
+                        Entrar na minha conta
+                    </button>
+
+                    <p class="texto-secundario">
+                        Ainda não possui uma conta?
+                    </p>
+
+                    <button class="secondary" id="irCadastro" type="button">
+                        Criar conta
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- TELA DE CADASTRO -->
+        <section id="telaCadastro" class="tela oculto">
+
+            <div class="cabecalho-tela">
+
+                <div class="logo">
+                    <span>+</span>
+                    <h1>Saúde+</h1>
+                </div>
+
+                <h2>Criar conta</h2>
+                <p>Preencha seus dados para acessar o sistema.</p>
+
+            </div>
+
+            <div class="formulario formulario-cadastro">
+
+                <div class="campo">
+                    <label for="nomeCadastro">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nomeCadastro"
+                        placeholder="Digite seu nome completo"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="cpfCadastro">CPF</label>
+                    <input
+                        type="text"
+                        id="cpfCadastro"
+                        placeholder="Digite seu CPF"
+                        maxlength="14"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="dataNascimentoCadastro">Data de nascimento</label>
+                    <input
+                        type="date"
+                        id="dataNascimentoCadastro"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="cnsCadastro">Cartão Nacional de Saúde (CNS)</label>
+                    <input
+                        type="text"
+                        id="cnsCadastro"
+                        placeholder="Digite seu CNS"
+                        maxlength="18"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="telefoneCadastro">Telefone</label>
+                    <input
+                        type="text"
+                        id="telefoneCadastro"
+                        placeholder="Digite seu telefone"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="senhaCadastro">Senha</label>
+                    <input
+                        type="password"
+                        id="senhaCadastro"
+                        placeholder="Crie uma senha"
+                    >
+                </div>
+
+                <button class="primary" id="cadastrar" type="button">
+                    Finalizar cadastro
+                </button>
+
+                <button class="secondary" id="voltarLogin" type="button">
+                    Voltar para o login
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MENSAGENS -->
+        <p id="mensagem" aria-live="polite"></p>
+
+    </main>
+
+    <script src="../js/services/storage.js"></script>
+    <script src="../js/utils/validacoes.js"></script>
+    <script src="../js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+
+/* ========================================
+   SAÚDE+ | ESTILOS GLOBAIS
+======================================== */
+
+
+/* ========================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-primaria: #1769aa;
+    --cor-primaria-escura: #12558c;
+    --cor-primaria-clara: #e3f1fb;
+
+    --cor-fundo: #eaf3fa;
+    --cor-branco: #ffffff;
+
+    --cor-texto: #263746;
+    --cor-texto-secundario: #667788;
+
+    --cor-borda: #dce6ee;
+
+    --cor-sucesso: #238653;
+    --cor-erro: #d64545;
+    --cor-alerta: #d99a22;
+
+    --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    --raio-pequeno: 6px;
+    --raio-medio: 10px;
+    --raio-grande: 15px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: var(--cor-fundo);
+
+    color: var(--cor-texto);
+
+    min-height: 100vh;
+
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   2. TÍTULOS E TEXTOS
+======================================== */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--cor-texto);
+
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+h3 {
+    font-size: 19px;
+}
+
+p {
+    color: var(--cor-texto-secundario);
+}
+
+small {
+    font-size: 13px;
+}
+
+
+/* ========================================
+   3. BOTÕES
+======================================== */
+
+button {
+    font-family: inherit;
+
+    cursor: pointer;
+
+    border: none;
+
+    transition: 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+button:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.5;
+}
+
+.primary {
+    background-color: var(--cor-primaria);
+
+    color: var(--cor-branco);
+}
+
+.secondary {
+    background-color: var(--cor-primaria-clara);
+
+    color: var(--cor-primaria);
+}
+
+
+/* ========================================
+   4. CAMPOS DE FORMULÁRIO
+======================================== */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color: var(--cor-texto);
+
+    background-color: var(--cor-branco);
+
+    border: 1px solid var(--cor-borda);
+
+    border-radius: var(--raio-pequeno);
+
+    outline: none;
+
+    transition: border-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--cor-primaria);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9aa8b5;
+}
+
+textarea {
+    resize: vertical;
+
+    min-height: 100px;
+}
+
+
+/* ========================================
+   5. RÓTULOS DOS CAMPOS
+======================================== */
+
+label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--cor-texto);
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   6. CARTÕES
+======================================== */
+
+.card {
+    background-color: var(--cor-branco);
+
+    padding: 25px;
+
+    border-radius: var(--raio-grande);
+
+    box-shadow: var(--sombra-card);
+}
+
+
+/* ========================================
+   7. MENSAGENS DO SISTEMA
+======================================== */
+
+.mensagem {
+    margin-top: 12px;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+.mensagem-sucesso {
+    color: var(--cor-sucesso);
+}
+
+.mensagem-erro {
+    color: var(--cor-erro);
+}
+
+.mensagem-alerta {
+    color: var(--cor-alerta);
+}
+
+
+/* ========================================
+   8. CLASSES UTILITÁRIAS
+======================================== */
+
+.oculto {
+    display: none !important;
+}
+
+.texto-centro {
+    text-align: center;
+}
+
+.texto-esquerda {
+    text-align: left;
+}
+
+.texto-direita {
+    text-align: right;
+}
+
+.texto-azul {
+    color: var(--cor-primaria);
+}
+
+.texto-secundario {
+    color: var(--cor-texto-secundario);
+}
+
+.fundo-branco {
+    background-color: var(--cor-branco);
+}
+
+.largura-total {
+    width: 100%;
+}
+
+
+/* ========================================
+   9. TABELAS
+======================================== */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background-color: var(--cor-branco);
+}
+
+th,
+td {
+    padding: 12px;
+
+    text-align: left;
+
+    border-bottom: 1px solid var(--cor-borda);
+
+    font-size: 14px;
+}
+
+th {
+    color: var(--cor-texto);
+
+    background-color: #f3f7fa;
+
+    font-weight: 600;
+}
+
+td {
+    color: var(--cor-texto-secundario);
+}
+
+
+/* ========================================
+   10. LINKS
+======================================== */
+
+a {
+    color: var(--cor-primaria);
+
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   11. RESPONSIVIDADE GLOBAL
+======================================== */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+}
