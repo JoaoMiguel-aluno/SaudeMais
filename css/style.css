@@ -1,12 +1,4 @@
 
-/* ========================================
-   SAÚDE+ | ESTILOS GLOBAIS
-======================================== */
-
-
-/* ========================================
-   1. RESET E CONFIGURAÇÕES GERAIS
-======================================== */
 
 * {
     margin: 0;
@@ -32,14 +24,20 @@
     --cor-alerta: #d99a22;
 
     --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --sombra-suave: 0 2px 10px rgba(23, 105, 170, 0.08);
 
     --raio-pequeno: 6px;
     --raio-medio: 10px;
     --raio-grande: 15px;
+    --raio-extra: 20px;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
     background-color: var(--cor-fundo);
 
@@ -48,12 +46,15 @@ body {
     min-height: 100vh;
 
     line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
 }
 
+.container {
+    width: 100%;
+    min-height: 100vh;
+}
 
-/* ========================================
-   2. TÍTULOS E TEXTOS
-======================================== */
 
 h1,
 h2,
@@ -82,12 +83,10 @@ p {
 
 small {
     font-size: 13px;
+
+    color: var(--cor-texto-secundario);
 }
 
-
-/* ========================================
-   3. BOTÕES
-======================================== */
 
 button {
     font-family: inherit;
@@ -109,10 +108,32 @@ button:disabled {
     opacity: 0.5;
 }
 
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(23, 105, 170, 0.35);
+    outline-offset: 2px;
+}
+
+.primary,
+.secondary {
+    padding: 13px 22px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: var(--raio-medio);
+}
+
 .primary {
     background-color: var(--cor-primaria);
 
     color: var(--cor-branco);
+}
+
+.primary:hover {
+    background-color: var(--cor-primaria-escura);
+
+    opacity: 1;
 }
 
 .secondary {
@@ -121,20 +142,22 @@ button:disabled {
     color: var(--cor-primaria);
 }
 
+.secondary:hover {
+    background-color: #d3e8f7;
 
-/* ========================================
-   4. CAMPOS DE FORMULÁRIO
-======================================== */
+    opacity: 1;
+}
+
 
 input,
 select,
 textarea {
     width: 100%;
 
-    padding: 12px;
+    padding: 12px 14px;
 
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
 
     color: var(--cor-texto);
 
@@ -142,17 +165,19 @@ textarea {
 
     border: 1px solid var(--cor-borda);
 
-    border-radius: var(--raio-pequeno);
+    border-radius: var(--raio-medio);
 
     outline: none;
 
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     border-color: var(--cor-primaria);
+
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.15);
 }
 
 input::placeholder,
@@ -167,10 +192,6 @@ textarea {
 }
 
 
-/* ========================================
-   5. RÓTULOS DOS CAMPOS
-======================================== */
-
 label {
     display: block;
 
@@ -184,10 +205,6 @@ label {
 }
 
 
-/* ========================================
-   6. CARTÕES
-======================================== */
-
 .card {
     background-color: var(--cor-branco);
 
@@ -199,9 +216,6 @@ label {
 }
 
 
-/* ========================================
-   7. MENSAGENS DO SISTEMA
-======================================== */
 
 .mensagem {
     margin-top: 12px;
@@ -224,9 +238,27 @@ label {
 }
 
 
-/* ========================================
-   8. CLASSES UTILITÁRIAS
-======================================== */
+#mensagem {
+    margin: 12px auto 24px;
+
+    max-width: 560px;
+
+    padding: 0 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+
+    color: var(--cor-primaria-escura);
+}
+
+#mensagem:empty {
+    display: none;
+}
+
+
+
 
 .oculto {
     display: none !important;
@@ -261,9 +293,6 @@ label {
 }
 
 
-/* ========================================
-   9. TABELAS
-======================================== */
 
 table {
     width: 100%;
@@ -297,9 +326,6 @@ td {
 }
 
 
-/* ========================================
-   10. LINKS
-======================================== */
 
 a {
     color: var(--cor-primaria);
@@ -312,9 +338,155 @@ a:hover {
 }
 
 
-/* ========================================
-   11. RESPONSIVIDADE GLOBAL
-======================================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.logo span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+
+    color: var(--cor-branco);
+
+    background-color: var(--cor-primaria);
+
+    border-radius: 12px;
+}
+
+.logo h1,
+.logo h2 {
+    font-size: 26px;
+
+    color: var(--cor-primaria);
+}
+
+
+
+
+.tela {
+    width: 100%;
+}
+
+.cabecalho-tela {
+    max-width: 560px;
+
+    margin: 0 auto;
+
+    padding: 36px 20px 20px;
+
+    text-align: center;
+}
+
+.cabecalho-tela .logo {
+    margin-bottom: 20px;
+}
+
+.cabecalho-tela h2 {
+    margin-bottom: 6px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    max-width: 560px;
+
+    margin: 0 auto 32px;
+
+    padding: 28px;
+
+    background-color: var(--cor-branco);
+
+    border-radius: var(--raio-extra);
+
+    box-shadow: var(--sombra-card);
+}
+
+
+.formulario > label {
+    margin-bottom: -10px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo small {
+    margin-top: 6px;
+}
+
+
+
+.tela-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+
+    padding: 24px;
+}
+
+.login-conteudo {
+    width: 100%;
+    max-width: 440px;
+
+    padding: 36px 32px;
+
+    text-align: center;
+
+    background-color: var(--cor-branco);
+
+    border-radius: var(--raio-extra);
+
+    box-shadow: var(--sombra-card);
+}
+
+.login-conteudo .logo {
+    margin-bottom: 14px;
+}
+
+.login-conteudo .subtitulo {
+    font-size: 17px;
+    font-weight: 600;
+
+    color: var(--cor-texto);
+}
+
+.login-conteudo .formulario {
+    margin: 24px 0 0;
+
+    padding: 0;
+
+    text-align: left;
+
+    background: none;
+
+    box-shadow: none;
+}
+
+.login-conteudo .formulario .texto-secundario {
+    text-align: center;
+}
+
+
+
 
 @media (max-width: 768px) {
 
@@ -342,6 +514,27 @@ a:hover {
 
     table {
         min-width: 600px;
+    }
+
+    .formulario {
+        margin-left: 16px;
+        margin-right: 16px;
+
+        padding: 22px 18px;
+    }
+
+    .login-conteudo {
+        padding: 28px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
     }
 
 }
