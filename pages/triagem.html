@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triagem Virtual | Saúde+</title>
+  <link rel="stylesheet" href="triagem.css">
+</head>
+<body class="tv-body">
+  <nav class="tv-voltar" aria-label="Navegação da página">
+    <a href="agendamento.html" class="tv-link-voltar">
+        <span aria-hidden="true">←</span> Voltar ao painel
+    </a>
+</nav>
+<!-- INTEGRAÇÃO: leve apenas a <section id="tv-modulo"> para o painel do paciente,
+     junto com style.css e script.js. A classe tv-body existe só neste protótipo.
+     Se o painel já tiver um h1, troque os h1/h2 do módulo por h2/h3. -->
+<section id="tv-modulo" class="tv-modulo" aria-labelledby="tv-titulo">
+
+  <header class="tv-cabecalho">
+    <h1 id="tv-titulo" class="tv-titulo" tabindex="-1">Triagem Virtual</h1>
+  </header>
+
+  <div class="tv-conteudo">
+
+    <!-- Tela 1: início -->
+    <div id="tv-tela-inicio" class="tv-tela">
+      <p class="tv-texto">
+        Vamos fazer algumas perguntas orientativas para ajudar você a escolher
+        o local de atendimento: UBS, UPA ou hospital.
+      </p>
+      <div class="tv-pilha">
+        <button type="button" id="tv-btn-sintomas" class="tv-btn tv-btn-principal">Informar meus sintomas</button>
+        <button type="button" id="tv-btn-naosei" class="tv-btn tv-btn-secundario">Não sei informar</button>
+      </div>
+    </div>
+
+    <!-- Tela 2: descrição dos sintomas -->
+    <form id="tv-tela-sintomas" class="tv-tela" hidden>
+      <h2 class="tv-subtitulo" tabindex="-1">Seus sintomas</h2>
+      <label for="tv-texto-sintomas" class="tv-pergunta">O que você está sentindo? Descreva da maneira que conseguir.</label>
+      <p id="tv-dica-sintomas" class="tv-dica">Não precisa usar termos médicos.</p>
+      <textarea id="tv-texto-sintomas" class="tv-textarea" rows="6" maxlength="1000"
+        aria-describedby="tv-dica-sintomas"
+        placeholder="Exemplos:&#10;• Estou com febre e dor no corpo.&#10;• Estou sentindo uma dor muito forte na cabeça.&#10;• Estou com dificuldade para respirar."></textarea>
+      <div class="tv-acoes">
+        <button type="submit" id="tv-btn-continuar" class="tv-btn tv-btn-principal">Continuar</button>
+        <button type="button" id="tv-btn-voltar-sintomas" class="tv-btn tv-btn-secundario">Voltar</button>
+      </div>
+    </form>
+
+    <!-- Tela 3: perguntas do "Não sei informar" -->
+    <form id="tv-tela-perguntas" class="tv-tela" hidden>
+      <h2 class="tv-subtitulo" tabindex="-1">Algumas perguntas</h2>
+      <p class="tv-texto">Responda o que souber. Se não souber alguma resposta, pode deixá-la em branco.</p>
+
+      <fieldset class="tv-grupo">
+        <legend class="tv-pergunta">Como você considera o que está sentindo agora?</legend>
+        <div class="tv-opcoes">
+          <input class="tv-radio" type="radio" name="tv-gravidade" id="tv-gravidade-leve" value="leve"><label class="tv-opcao" for="tv-gravidade-leve">Leve</label>
+          <input class="tv-radio" type="radio" name="tv-gravidade" id="tv-gravidade-moderado" value="moderado"><label class="tv-opcao" for="tv-gravidade-moderado">Moderado</label>
+          <input class="tv-radio" type="radio" name="tv-gravidade" id="tv-gravidade-grave" value="grave"><label class="tv-opcao" for="tv-gravidade-grave">Grave</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="tv-grupo">
+        <legend class="tv-pergunta">Está com dificuldade para respirar?</legend>
+        <div class="tv-opcoes">
+          <input class="tv-radio" type="radio" name="tv-respirar" id="tv-respirar-sim" value="sim"><label class="tv-opcao" for="tv-respirar-sim">Sim</label>
+          <input class="tv-radio" type="radio" name="tv-respirar" id="tv-respirar-nao" value="nao"><label class="tv-opcao" for="tv-respirar-nao">Não</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="tv-grupo">
+        <legend class="tv-pergunta">Está apresentando sangramento intenso?</legend>
+        <div class="tv-opcoes">
+          <input class="tv-radio" type="radio" name="tv-sangramento" id="tv-sangramento-sim" value="sim"><label class="tv-opcao" for="tv-sangramento-sim">Sim</label>
+          <input class="tv-radio" type="radio" name="tv-sangramento" id="tv-sangramento-nao" value="nao"><label class="tv-opcao" for="tv-sangramento-nao">Não</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="tv-grupo">
+        <legend class="tv-pergunta">Está sentindo uma dor muito forte?</legend>
+        <div class="tv-opcoes">
+          <input class="tv-radio" type="radio" name="tv-dor" id="tv-dor-sim" value="sim"><label class="tv-opcao" for="tv-dor-sim">Sim</label>
+          <input class="tv-radio" type="radio" name="tv-dor" id="tv-dor-nao" value="nao"><label class="tv-opcao" for="tv-dor-nao">Não</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="tv-grupo">
+        <legend class="tv-pergunta">O problema começou agora ou já acontece há algum tempo?</legend>
+        <div class="tv-opcoes">
+          <input class="tv-radio" type="radio" name="tv-inicio" id="tv-inicio-agora" value="agora"><label class="tv-opcao" for="tv-inicio-agora">Começou agora</label>
+          <input class="tv-radio" type="radio" name="tv-inicio" id="tv-inicio-tempo" value="tempo"><label class="tv-opcao" for="tv-inicio-tempo">Há algum tempo</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="tv-grupo">
+        <legend class="tv-pergunta">Você acredita que precisa de atendimento imediato?</legend>
+        <div class="tv-opcoes">
+          <input class="tv-radio" type="radio" name="tv-imediato" id="tv-imediato-sim" value="sim"><label class="tv-opcao" for="tv-imediato-sim">Sim</label>
+          <input class="tv-radio" type="radio" name="tv-imediato" id="tv-imediato-nao" value="nao"><label class="tv-opcao" for="tv-imediato-nao">Não</label>
+        </div>
+      </fieldset>
+
+      <div class="tv-acoes">
+        <button type="submit" id="tv-btn-ver-orientacao" class="tv-btn tv-btn-principal">Ver orientação</button>
+        <button type="button" id="tv-btn-voltar-perguntas" class="tv-btn tv-btn-secundario">Voltar</button>
+      </div>
+    </form>
+
+    <!-- Tela 4: resultado (preenchido pelo script.js) -->
+    <div id="tv-tela-resultado" class="tv-tela" hidden>
+      <h2 class="tv-subtitulo" tabindex="-1">Sua orientação</h2>
+
+      <div id="tv-caixa-emergencia" class="tv-emergencia" role="alert" hidden>
+        <p class="tv-emergencia-titulo">Procure atendimento de emergência agora</p>
+        <p class="tv-texto">Ligue para o SAMU (192) ou vá ao hospital mais próximo. Se possível, peça para alguém ficar com você.</p>
+        <a id="tv-link-samu" class="tv-btn tv-btn-perigo" href="tel:192">Ligar para o SAMU (192)</a>
+      </div>
+
+      <div id="tv-cartao-resultado" class="tv-cartao">
+        <p class="tv-rotulo">Destino recomendado</p>
+        <p id="tv-resultado-destino" class="tv-destino"></p>
+        <p id="tv-resultado-motivo" class="tv-texto"></p>
+        <p id="tv-resultado-sinais" class="tv-texto" hidden></p>
+      </div>
+
+      <p id="tv-aviso-piora" class="tv-texto">
+        Se os sintomas piorarem, ou se surgir dificuldade intensa para respirar, desmaio ou
+        sangramento intenso, ligue <a href="tel:192">192 (SAMU)</a> ou procure uma emergência.
+      </p>
+
+      <button type="button" id="tv-btn-refazer" class="tv-btn tv-btn-secundario">Refazer triagem</button>
+    </div>
+  </div>
+
+  <p id="tv-aviso" class="tv-aviso" role="note">
+    <strong>Atenção:</strong> Esta triagem é apenas orientativa, não apresenta diagnósticos e não substitui a avaliação de um profissional de saúde.
+  </p>
+</section>
+
+<script src="triagem.js"></script>
+</body>
+</html>

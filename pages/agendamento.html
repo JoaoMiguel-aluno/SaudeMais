@@ -45,7 +45,10 @@
                         <span>＋</span>
                         Agendar consulta
                     </button>
-
+<button type="button" class="item-menu" id="menuTriagem" onclick="window.location.href='triagem.html'">
+    <span>✚</span>
+    Triagem virtual
+</button>
                     <p class="menu-titulo">OUTROS</p>
 
                     <button type="button" class="item-menu" id="menuPerfil">
@@ -108,7 +111,21 @@
                         <div class="card-acao">
 
                             <span class="icone-card">＋</span>
+<div class="card-acao">
 
+    <span class="icone-card">✚</span>
+
+    <h3>Triagem virtual</h3>
+
+    <p>
+        Não sabe onde ser atendido? Descubra se o melhor é UBS, UPA ou hospital.
+    </p>
+
+    <button class="secondary" id="botaoTriagem" type="button" onclick="window.location.href='triagem.html'">
+        Fazer triagem
+    </button>
+
+</div>
                             <h3>Agendar consulta</h3>
 
                             <p>
@@ -136,46 +153,7 @@
                             </button>
 
                         </div>
-
                     </div>
-
-
-                    <!-- RESUMO DA CONSULTA MAIS RECENTE -->
-                    <div id="detalhesConsulta" class="dadosPaciente oculto">
-
-                        <h3>Último agendamento</h3>
-
-                        <div class="detalhes-grid">
-
-                            <div class="itemDado">
-                                <span>Especialidade</span>
-                                <p id="consultaEspecialidade"></p>
-                            </div>
-
-                            <div class="itemDado">
-                                <span>Unidade de saúde</span>
-                                <p id="consultaUnidade"></p>
-                            </div>
-
-                            <div class="itemDado">
-                                <span>Data</span>
-                                <p id="consultaData"></p>
-                            </div>
-
-                            <div class="itemDado">
-                                <span>Horário</span>
-                                <p id="consultaHorario"></p>
-                            </div>
-
-                            <div class="itemDado">
-                                <span>Senha de identificação</span>
-                                <p id="consultaSenha">Aguardando agendamento</p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
                 </section>
 
 

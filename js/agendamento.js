@@ -510,6 +510,19 @@ function iniciarPainelPaciente() {
 
         const agendamentos = buscarAgendamentos();
 
+// Verificar limite de consultas futuras
+const quantidadeConsultas =
+    verificarLimiteAgendamentos(pacienteLogado.cpf);
+
+if (quantidadeConsultas >= 2) {
+
+    mensagemAgendamento.textContent =
+        "Você já possui 2 consultas futuras. Aguarde a realização ou cancele uma consulta para agendar novamente.";
+
+    return;
+
+}
+
         const nomeUnidade =
             unidadeSaude.options[unidadeSaude.selectedIndex].text;
 
@@ -639,5 +652,32 @@ function iniciarPainelPaciente() {
         String(hoje.getDate()).padStart(2, "0");
 
     dataAgendamento.min = dataMinima;
+// ========================================
+// VERIFICAR LIMITE DE AGENDAMENTOS
+// ========================================
 
-}
+function verificarLimiteAgendamentos(cpf) {
+
+    const agendamentos = buscarAgendamentos();
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    const consultasFuturas = agendamentos.filter(consulta => {
+
+        const dataConsulta = new Date(consulta.data + "T00:00:00");
+
+        const status = (consulta.status || "").toLowerCase();
+
+        return (
+            consulta.cpfPaciente === cpf &&
+            dataConsulta >= hoje &&
+            status !== "cancelada" &&
+            status !== "cancelado"
+        );
+
+    });
+
+    return consultasFuturas.length;
+
+}};

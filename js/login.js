@@ -66,17 +66,53 @@ botaoVoltar.addEventListener("click", function() {
 // ENTRAR NA CONTA
 // ========================================
 
+
+// ========================================
+// ENTRAR NA CONTA
+// ========================================
+
 botaoEntrar.addEventListener("click", function() {
 
-    let cpf = cpfLogin.value.replace(/\D/g, "");
-    let senha = senhaLogin.value;
+    const identificador = cpfLogin.value.trim();
+    const senha = senhaLogin.value;
 
-    if (!cpf || !senha) {
+    if (!identificador || !senha) {
 
-        mensagem.textContent = "Digite seu CPF e senha para continuar.";
+        mensagem.textContent = "Digite seu usuário/CPF e senha para continuar.";
         return;
 
     }
+
+    // ========================================
+    // VERIFICAR ACESSO ADMINISTRATIVO
+    // ========================================
+
+    const usuarioAdmin = "admin";
+    const senhaAdmin = "saude123";
+
+    if (
+        identificador === usuarioAdmin &&
+        senha === senhaAdmin
+    ) {
+
+        // Encerrar eventual sessão de paciente
+        encerrarSessao();
+
+        // Criar sessão administrativa
+        sessionStorage.setItem("administradorLogado", "true");
+
+        // Abrir painel administrativo
+        window.location.href = "administrador.html";
+
+        return;
+
+    }
+
+    // ========================================
+    // VERIFICAR ACESSO DO PACIENTE
+    // ========================================
+
+    const cpf = identificador.replace(/\D/g, "");
 
     let pacientes = buscarPacientes();
 
@@ -88,10 +124,13 @@ botaoEntrar.addEventListener("click", function() {
 
     if (!pacienteEncontrado) {
 
-        mensagem.textContent = "CPF ou senha incorretos.";
+        mensagem.textContent = "Usuário/CPF ou senha incorretos.";
         return;
 
     }
+
+    // Remover eventual sessão administrativa
+    sessionStorage.removeItem("administradorLogado");
 
     // Salvar sessão do paciente
     salvarPacienteLogado(pacienteEncontrado);
@@ -100,7 +139,6 @@ botaoEntrar.addEventListener("click", function() {
     window.location.href = "agendamento.html";
 
 });
-
 
 // ========================================
 // CADASTRAR PACIENTE
