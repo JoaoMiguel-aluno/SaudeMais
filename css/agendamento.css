@@ -1,0 +1,16 @@
+
+
+/* Histórico de consultas - identidade visual azul e branca */
+.historico-grupo { margin: 24px 0; }
+.historico-grupo > h3 { color: #174f83; margin: 0 0 14px; font-size: 1.15rem; }
+.lista-agendamentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.cartao-agendamento { background: #fff; border: 1px solid #dce8f2; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(26, 86, 133, .07); }
+.cartao-agendamento p { color: #526579; margin: 9px 0 0; font-size: .94rem; }
+.cabecalho-cartao-consulta { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cabecalho-cartao-consulta h3 { color: #174f83; margin: 0; font-size: 1.05rem; }
+.status-consulta { display: inline-block; border-radius: 20px; padding: 5px 10px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.status-agendada { color: #155b91; background: #e5f2fc; }
+.status-realizada { color: #176b45; background: #e4f5ec; }
+.status-nao-realizada { color: #92521b; background: #fff1df; }
+.lista-agendamentos .estado-vazio { background: #fff; border: 1px dashed #b9d0e3; border-radius: 14px; padding: 22px; text-align: center; color: #60758a; }
+.lista-agendamentos .estado-vazio h3 { color: #174f83; margin: 8px 0; }

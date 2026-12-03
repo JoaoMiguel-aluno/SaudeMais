@@ -183,21 +183,30 @@
                 <section id="secaoAgendamentos" class="secao-painel oculto">
 
                     <div class="titulo-secao">
-                        <h2>Meus agendamentos</h2>
-                        <p>Acompanhe suas consultas marcadas.</p>
+                        <h2>Histórico de Consultas</h2>
+                        <p>Acompanhe suas próximas consultas e os atendimentos anteriores.</p>
                     </div>
 
-                    <div id="listaAgendamentos" class="lista-agendamentos">
-
-                        <div class="estado-vazio">
-                            <span>▣</span>
-                            <h3>Nenhuma consulta agendada</h3>
-                            <p>
-                                Quando você realizar um agendamento,
-                                ele aparecerá aqui.
-                            </p>
+                    <div class="historico-grupo">
+                        <h3>Próximas consultas</h3>
+                        <div id="listaProximasConsultas" class="lista-agendamentos">
+                            <div class="estado-vazio">
+                                <span>▣</span>
+                                <h3>Nenhuma consulta próxima</h3>
+                                <p>Suas consultas confirmadas aparecerão aqui.</p>
+                            </div>
                         </div>
+                    </div>
 
+                    <div class="historico-grupo">
+                        <h3>Consultas anteriores</h3>
+                        <div id="listaConsultasAnteriores" class="lista-agendamentos">
+                            <div class="estado-vazio">
+                                <span>▣</span>
+                                <h3>Nenhuma consulta anterior</h3>
+                                <p>Quando a data de uma consulta passar, ela aparecerá aqui.</p>
+                            </div>
+                        </div>
                     </div>
 
                     <button class="primary" id="novoAgendamentoLista" type="button">

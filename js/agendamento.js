@@ -76,8 +76,9 @@ function iniciarPainelPaciente() {
     const consultaHorario = document.getElementById("consultaHorario");
     const consultaSenha = document.getElementById("consultaSenha");
 
-    // Lista de agendamentos
-    const listaAgendamentos = document.getElementById("listaAgendamentos");
+    // Listas do histórico de consultas
+    const listaProximasConsultas = document.getElementById("listaProximasConsultas");
+    const listaConsultasAnteriores = document.getElementById("listaConsultasAnteriores");
 
     const botaoNovoAgendamento = document.getElementById("botaoNovoAgendamento");
     const botaoVerAgendamentos = document.getElementById("botaoVerAgendamentos");
@@ -302,56 +303,99 @@ function iniciarPainelPaciente() {
 
 
     // ========================================
-    // 12. MOSTRAR TODOS OS AGENDAMENTOS
+    // 12. HISTÓRICO DE CONSULTAS
     // ========================================
+
+    function criarCartaoConsulta(consulta, statusTexto, classeStatus) {
+
+        const cartao = document.createElement("article");
+        cartao.className = "cartao-agendamento";
+
+        const cabecalho = document.createElement("div");
+        cabecalho.className = "cabecalho-cartao-consulta";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = consulta.especialidade || "Consulta";
+
+        const status = document.createElement("span");
+        status.className = "status-consulta " + classeStatus;
+        status.textContent = statusTexto;
+        cabecalho.append(titulo, status);
+
+        const unidade = document.createElement("p");
+        unidade.textContent = "UBS: " + (consulta.unidade || "Não informada");
+
+        const data = document.createElement("p");
+        data.textContent = "Data: " + formatarDataNascimento(consulta.data);
+
+        const horario = document.createElement("p");
+        horario.textContent = "Horário: " + (consulta.horario || "Não informado");
+
+        const senha = document.createElement("p");
+        senha.textContent = "Senha: " + (consulta.senha || "Não informada");
+
+        cartao.append(cabecalho, unidade, data, horario, senha);
+        return cartao;
+
+    }
+
+    function mostrarEstadoVazio(container, titulo, descricao) {
+        const estado = document.createElement("div");
+        estado.className = "estado-vazio";
+
+        const icone = document.createElement("span");
+        icone.textContent = "▣";
+        const tituloElemento = document.createElement("h3");
+        tituloElemento.textContent = titulo;
+        const texto = document.createElement("p");
+        texto.textContent = descricao;
+
+        estado.append(icone, tituloElemento, texto);
+        container.appendChild(estado);
+    }
 
     function mostrarListaAgendamentos() {
 
-        listaAgendamentos.innerHTML = "";
+        listaProximasConsultas.innerHTML = "";
+        listaConsultasAnteriores.innerHTML = "";
+
+        const hoje = new Date();
+        const hojeISO = hoje.getFullYear() + "-" +
+            String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
+            String(hoje.getDate()).padStart(2, "0");
 
         const consultas = buscarAgendamentosPaciente();
+        const proximas = consultas
+            .filter(function(consulta) { return consulta.data >= hojeISO; })
+            .sort(function(a, b) {
+                return (a.data + (a.horario || "00:00")).localeCompare(b.data + (b.horario || "00:00"));
+            });
+        const anteriores = consultas
+            .filter(function(consulta) { return consulta.data < hojeISO; })
+            .sort(function(a, b) {
+                return (b.data + (b.horario || "00:00")).localeCompare(a.data + (a.horario || "00:00"));
+            });
 
-        if (consultas.length === 0) {
-
-            listaAgendamentos.textContent = "Você ainda não possui consultas agendadas.";
-            return;
-
+        if (proximas.length === 0) {
+            mostrarEstadoVazio(listaProximasConsultas, "Nenhuma consulta próxima", "Você não possui consultas futuras agendadas.");
+        } else {
+            proximas.forEach(function(consulta) {
+                listaProximasConsultas.appendChild(criarCartaoConsulta(consulta, "Agendada", "status-agendada"));
+            });
         }
 
-        consultas.forEach(function(consulta) {
-
-            const cartao = document.createElement("div");
-
-            cartao.classList.add("cartao-agendamento");
-
-            const titulo = document.createElement("h3");
-            titulo.textContent = consulta.especialidade;
-
-            const unidade = document.createElement("p");
-            unidade.textContent = "Unidade: " + consulta.unidade;
-
-            const data = document.createElement("p");
-            data.textContent = "Data: " + formatarDataNascimento(consulta.data);
-
-            const horario = document.createElement("p");
-            horario.textContent = "Horário: " + consulta.horario;
-
-            const senha = document.createElement("p");
-            senha.textContent = "Senha: " + (consulta.senha || "Não informada");
-
-            const status = document.createElement("p");
-            status.textContent = "Status: " + (consulta.status || "Confirmado");
-
-            cartao.appendChild(titulo);
-            cartao.appendChild(unidade);
-            cartao.appendChild(data);
-            cartao.appendChild(horario);
-            cartao.appendChild(senha);
-            cartao.appendChild(status);
-
-            listaAgendamentos.appendChild(cartao);
-
-        });
+        if (anteriores.length === 0) {
+            mostrarEstadoVazio(listaConsultasAnteriores, "Nenhuma consulta anterior", "Suas consultas anteriores aparecerão aqui automaticamente.");
+        } else {
+            anteriores.forEach(function(consulta) {
+                // A data passada, sozinha, nunca confirma comparecimento.
+                const statusRegistrado = String(consulta.status || "").trim().toLowerCase();
+                const realizada = ["realizada", "compareceu", "concluida", "concluída"].includes(statusRegistrado);
+                listaConsultasAnteriores.appendChild(
+                    criarCartaoConsulta(consulta, realizada ? "Realizada" : "Não realizada", realizada ? "status-realizada" : "status-nao-realizada")
+                );
+            });
+        }
 
     }
 
