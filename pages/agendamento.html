@@ -239,6 +239,38 @@
 
                     </div>
 
+                    <div id="acoesPerfil" class="acoes-perfil">
+                        <button type="button" id="botaoEditarDados" class="primary">Editar meus dados</button>
+                    </div>
+
+                    <div id="formularioEdicao" class="formulario formulario-edicao oculto">
+
+                        <h3>Editar meus dados</h3>
+                        <p>CPF, CNS e senha não podem ser alterados por aqui.</p>
+
+                        <div class="campo">
+                            <label for="editarNome">Nome completo</label>
+                            <input type="text" id="editarNome" autocomplete="name">
+                        </div>
+
+                        <div class="campo">
+                            <label for="editarTelefone">Telefone</label>
+                            <input type="text" id="editarTelefone" inputmode="numeric" placeholder="Somente números, com DDD">
+                        </div>
+
+                        <div class="campo">
+                            <label for="editarNascimento">Data de nascimento</label>
+                            <input type="date" id="editarNascimento">
+                        </div>
+
+                        <div class="acoes-edicao">
+                            <button type="button" id="salvarEdicao" class="primary">Salvar alterações</button>
+                            <button type="button" id="cancelarEdicao" class="secondary">Cancelar edição</button>
+                        </div>
+
+                    </div>
+
+                    <p id="mensagemEdicao" class="mensagem-edicao" role="status"></p>
                 </section>
 
 
@@ -450,6 +482,7 @@
 
     <script src="../js/services/storage.js"></script>
     <script src="../js/utils/validacoes.js"></script>
-    <script src="../js/agendamento.js"></script>
+    <script src="../js/agendamento.js">
+    </script>    <script src="../js/editar-dados.js"></script>
 </body>
 </html>
